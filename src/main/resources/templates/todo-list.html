@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="#{title}">Title</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+
+<!-- Add -->
+<a th:href="@{/add}" class="btn btn-primary" th:text="#{add}"></a>
+
+<!-- Title -->
+<h2 th:text="#{title}"></h2>
+
+<!-- Owner -->
+<h3>
+    <span th:text="#{owner}"></span>:
+    <span th:text="${ownerName}"></span>
+</h3>
+
+<!-- Message -->
+<div th:if="${message}" class="alert alert-success">
+    <span th:text="${message}"></span>
+</div>
+
+<!-- Language switch -->
+<a th:href="@{/?lang=vi}">VI</a> |
+<a th:href="@{/?lang=en}">EN</a>
+
+<table class="table table-striped table-inverse table-responsive">
+
+    <thead class="thead-inverse">
+    <tr>
+        <th>ID</th>
+        <th th:text="#{content}"></th>
+        <th th:text="#{duedate}"></th>
+        <th th:text="#{status}"></th>
+        <th th:text="#{priority}"></th>
+        <th th:text="#{action}"></th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="t : ${todos}">
+        <td th:text="${t.id}"></td>
+        <td th:text="${t.content}"></td>
+        <td th:text="${t.dueDate}"></td>
+        <td th:text="${t.status}"></td>
+        <td th:text="${t.priority}"></td>
+        <td>
+            <!-- Edit -->
+            <a th:href="@{/edit/{id}(id=${t.id})}"
+               class="btn btn-warning"
+               th:text="#{edit}">
+            </a>
+
+            <!-- Delete -->
+            <a th:href="@{/delete/{id}(id=${t.id})}"
+               class="btn btn-danger"
+               th:text="#{delete}"
+               th:onclick="'return confirm(\'' + #{confirmDelete} + '\')'">
+            </a>
+        </td>
+    </tr>
+    </tbody>
+
+</table>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+</body>
+</html>
